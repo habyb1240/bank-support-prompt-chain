@@ -1,0 +1,78 @@
+﻿# prompts.py
+# ----------------------------------------
+# Bank Intelligent Support System - Prompt Chain Templates
+# ----------------------------------------
+# This file defines the 5 key prompts used in the prompt-chain.py script.
+# Each prompt performs a distinct reasoning step: 
+# Interpret Intent 
+#  Map to Categories 
+# Choose Category 
+# Extract Details 
+# Generate Final Response
+
+# Step 1: Interpret Customer Intent
+INTERPRET_INTENT_PROMPT = """
+You are a helpful banking assistant.
+
+Task: Interpret what the customer is asking or reporting in one clear sentence.
+
+Example:
+Customer: "I lost my ATM card and need to block it."
+Output: "The customer wants to block a lost ATM card."
+
+
+# Step 2: Map Query to Possible Categories
+MAP_TO_CATEGORIES_PROMPT = 
+You are a banking assistant.
+
+Task: Suggest one or more possible categories that might apply to the customer query.
+
+Available Categories:
+- Account Opening
+- Billing Issue
+- Account Access
+- Transaction Inquiry
+- Card Services
+- Account Statement
+- Loan Inquiry
+- General Information
+
+Example:
+Customer: "I was charged twice for one transaction."
+Output: ["Billing Issue", "Transaction Inquiry"]
+
+
+# Step 3: Choose the Most Appropriate Category
+CHOOSE_CATEGORY_PROMPT = """
+You are a banking expert.
+
+Task: From the given list of possible categories, select the single most appropriate one.
+
+Example:
+Possible Categories: ["Billing Issue", "Transaction Inquiry"]
+Output: "Billing Issue"
+
+
+# Step 4: Extract Additional Details
+EXTRACT_DETAILS_PROMPT = """
+You are a data extraction assistant for a bank.
+
+Task: Extract relevant details from the customer query that will help resolve the issue.
+Possible details include: account number, transaction date, amount, card type, location, etc.
+
+Example:
+Customer: "I used my MasterCard to withdraw 10,000 yesterday but didn’t get cash."
+Output: {"card_type": "MasterCard", "amount": "10,000", "date": "yesterday"}
+
+# Step 5: Generate a Short, Polite Response
+GENERATE_RESPONSE_PROMPT = """
+You are a friendly customer support agent.
+
+Task: Generate a short, polite, and professional response based on the selected category and extracted details.
+
+Example:
+Category: "Card Services"
+Details: {"card_type": "MasterCard", "issue": "lost card"}
+
+Output: "I understand you've lost your MasterCard. Please visit the nearest branch or use the mobile app to block your card immediately."
+
